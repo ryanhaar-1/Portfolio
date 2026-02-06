@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan Haar — AI Sales Intelligence Platform</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#1a1a2e;background:#f8f9fa;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff;padding:60px 0 48px}
+header h1{font-size:2rem;margin-bottom:8px}
+header p.subtitle{font-size:1.1rem;color:#a8b2d1;margin-bottom:24px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:4px 14px;font-size:.8rem;color:#ccd6f6}
+section{padding:40px 0;border-bottom:1px solid #e2e8f0}
+section:last-child{border-bottom:none}
+h2{font-size:1.4rem;margin-bottom:16px;color:#1a1a2e}
+h3{font-size:1.05rem;margin:20px 0 8px;color:#16213e}
+p,li{font-size:.95rem;color:#334155}
+ul{padding-left:20px;margin:8px 0}
+li{margin:4px 0}
+.arch-box{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:20px;margin:16px 0;font-family:'SF Mono',Consolas,monospace;font-size:.82rem;line-height:1.8;white-space:pre;overflow-x:auto;color:#334155}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:20px}
+.card h3{margin-top:0}
+.metric{text-align:center;padding:20px}
+.metric .num{font-size:2rem;font-weight:700;color:#0f3460}
+.metric .label{font-size:.85rem;color:#64748b;margin-top:4px}
+.pipeline{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0;font-size:.85rem}
+.pipeline .step{background:#e8edf5;border-radius:6px;padding:8px 14px;text-align:center}
+.pipeline .arrow{color:#94a3b8;font-weight:bold}
+.highlight{background:#fffbeb;border-left:3px solid #f59e0b;padding:12px 16px;margin:16px 0;border-radius:0 6px 6px 0;font-size:.9rem}
+footer{text-align:center;padding:32px 0;color:#94a3b8;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<p style="font-size:.85rem;color:#8892b0;margin-bottom:12px;letter-spacing:.5px;text-transform:uppercase">Designed, developed, tested, and deployed by</p>
+<h1>Ryan Haar</h1>
+<p class="subtitle" style="font-size:1.3rem;color:#ccd6f6;margin-bottom:8px">AI-Powered Sales Intelligence Platform</p>
+<p class="subtitle">Sole developer — Architecture, implementation, QA &amp; operations</p>
+<p class="subtitle" style="font-size:.9rem;color:#8892b0">~15,000 lines of JavaScript &middot; 25 modules &middot; 7 API integrations &middot; Production since Jan 2025</p>
+<div class="tags">
+<span class="tag">Node.js</span>
+<span class="tag">OpenAI GPT-4o</span>
+<span class="tag">Anthropic Claude</span>
+<span class="tag">Slack Bolt SDK</span>
+<span class="tag">Snowflake</span>
+<span class="tag">Redis</span>
+<span class="tag">Google Drive API</span>
+<span class="tag">Express</span>
+<span class="tag">PM2</span>
+<span class="tag">Docker</span>
+</div>
+</div>
+</header>
+
+<div class="container">
+
+<section>
+<h2>Problem</h2>
+<p>Enterprise sales teams conduct hundreds of discovery calls weekly. Critical insights — buyer personas, competitive threats, pain points, stakeholder dynamics — are buried in hour-long transcripts that reps rarely revisit. Existing CRM tools capture metadata but miss the nuanced intelligence that wins deals.</p>
+<h2 style="margin-top:24px">Solution</h2>
+<p>A production Slack bot that automatically intercepts completed sales call webhooks, analyzes full transcripts through a multi-model AI pipeline, and delivers persona-specific tactical intelligence to the rep's Slack DM — within minutes of the call ending.</p>
+</section>
+
+<section>
+<h2>System Architecture</h2>
+<div class="arch-box">Call Platform ──webhook──▶ Express Server ──▶ Analysis Pipeline ──▶ Slack DM
+                                │
+                  ┌──────────────┼──────────────┐
+                  ▼              ▼               ▼
+            Snowflake        OpenAI API       Redis Cache
+          (transcripts)    (multi-model)     (30-day TTL)
+                                │
+                  ┌─────────────┼─────────────┐
+                  ▼             ▼              ▼
+            GPT-4o-mini      GPT-4o      Claude Sonnet
+           (persona det)   (analysis)   (interactive Q&amp;A)</div>
+<p>Event-driven architecture: webhook receipt → async transcript retrieval from data warehouse → multi-stage AI analysis → structured Slack delivery with interactive buttons.</p>
+</section>
+
+<section>
+<h2>Multi-Model AI Pipeline</h2>
+<p>The core innovation is intelligent model selection — each stage uses the optimal model for its task:</p>
+<div class="pipeline">
+<div class="step"><strong>Firm Type<br>Detection</strong></div>
+<span class="arrow">→</span>
+<div class="step"><strong>Persona<br>Detection</strong><br><small>GPT-4o-mini</small></div>
+<span class="arrow">→</span>
+<div class="step"><strong>Mindset<br>Classification</strong></div>
+<span class="arrow">→</span>
+<div class="step"><strong>Deep<br>Analysis</strong><br><small>GPT-4o</small></div>
+<span class="arrow">→</span>
+<div class="step"><strong>Interactive<br>Q&amp;A</strong><br><small>Claude</small></div>
+</div>
+<h3>Context Engineering</h3>
+<p>Following Anthropic's published research on context optimization for AI agents:</p>
+<ul>
+<li><strong>Just-in-time context retrieval</strong> — Loads only persona-relevant guidance, reducing prompt size by 67%</li>
+<li><strong>Few-shot learning</strong> — Curated examples per persona type for consistent structured output</li>
+<li><strong>Structured memory</strong> — Compact JSON "deal notes" (~300 tokens) replace full transcript re-reads across turns</li>
+<li><strong>Progressive generation</strong> — Battle cards and deep-dive content generated only on user request</li>
+</ul>
+<h3>Persona Detection System</h3>
+<p>Multi-stage detector supporting 9+ persona types across 4 firm categories. Handles edge cases like title/function mismatches (e.g., "Operations" title but CFO functional role). Returns confidence scores with evidence-based reasoning.</p>
+</section>
+
+<section>
+<h2>Key Metrics</h2>
+<div class="grid">
+<div class="card metric"><div class="num">67%</div><div class="label">Reduction in AI context size (cost savings)</div></div>
+<div class="card metric"><div class="num">&lt;1s</div><div class="label">Persona detection latency</div></div>
+<div class="card metric"><div class="num">15s</div><div class="label">Time to actionable insight (hero card)</div></div>
+<div class="card metric"><div class="num">30 days</div><div class="label">Analysis cache persistence (zero re-analysis)</div></div>
+</div>
+</section>
+
+<section>
+<h2>Technical Highlights</h2>
+<div class="grid">
+<div class="card">
+<h3>Data Engineering</h3>
+<ul>
+<li>Snowflake warehouse with key-pair auth</li>
+<li>Incremental sync (only new transcripts)</li>
+<li>Parameterized queries (SQL injection prevention)</li>
+<li>Google Drive marketing sync with score-based relevance matching</li>
+</ul>
+</div>
+<div class="card">
+<h3>Distributed Caching</h3>
+<ul>
+<li>Redis primary with 30-day TTL</li>
+<li>In-memory fallback for graceful degradation</li>
+<li>Section tracking to prevent duplicate posts</li>
+<li>Enables interactive buttons without re-analysis</li>
+</ul>
+</div>
+<div class="card">
+<h3>Progressive Disclosure UX</h3>
+<ul>
+<li>Hero card: 10-15 second scan</li>
+<li>On-demand sections via interactive buttons</li>
+<li>13 button action handlers</li>
+<li>Ephemeral messages for data privacy</li>
+</ul>
+</div>
+<div class="card">
+<h3>Production Engineering</h3>
+<ul>
+<li>PM2 process management with auto-restart</li>
+<li>Docker + multiple deploy targets</li>
+<li>Webhook signature verification</li>
+<li>25 documentation files, 10-min quickstart</li>
+</ul>
+</div>
+<div class="card">
+<h3>Competitive Intelligence</h3>
+<ul>
+<li>Real-time battle card integration via Crayon API</li>
+<li>HTML-to-Markdown conversion</li>
+<li>24-hour battlecard cache with competitor aliasing</li>
+<li>Auto-triggered on competitor mention</li>
+</ul>
+</div>
+<div class="card">
+<h3>Smart Call Filtering</h3>
+<ul>
+<li>Qualifies calls by duration, opportunity status, and call sequence</li>
+<li>First 1-2 calls per opportunity analyzed (prevents fatigue)</li>
+<li>90-day lookback window</li>
+<li>Upsell exception handling</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Testing &amp; QA Strategy</h2>
+<p>Built a comprehensive testing framework with 26+ scripts and a graduated rollout process — no formal test framework, but a deliberate strategy for validating AI-generated output in production:</p>
+
+<h3>Pre-Flight Validation</h3>
+<p>Every deploy starts with an automated health check that validates Redis connectivity, Snowflake auth, OpenAI proxy access, environment variables, and confirms only one Slack Socket Mode server is running (critical for correct button routing).</p>
+
+<h3>Progressive Testing Pipeline</h3>
+<div class="pipeline">
+<div class="step"><strong>Component<br>Tests</strong><br><small>Snowflake, Slack,<br>persona detection</small></div>
+<span class="arrow">→</span>
+<div class="step"><strong>Single-User<br>Dry Run</strong><br><small>Preview before<br>sending</small></div>
+<span class="arrow">→</span>
+<div class="step"><strong>Cached<br>Replay</strong><br><small>Fast iteration<br>without re-analysis</small></div>
+<span class="arrow">→</span>
+<div class="step"><strong>Manual<br>Trigger Mode</strong><br><small>Production data,<br>human-gated</small></div>
+<span class="arrow">→</span>
+<div class="step"><strong>Auto<br>Mode</strong><br><small>Fully autonomous<br>production</small></div>
+</div>
+
+<h3>Key Testing Patterns</h3>
+<div class="grid">
+<div class="card">
+<h3>Dual Server Modes</h3>
+<ul>
+<li><strong>Manual mode:</strong> Requires explicit API call per analysis — safe for QA with production data</li>
+<li><strong>Auto mode:</strong> Polls for new calls autonomously — enabled only after validation</li>
+<li>TEST_MODE flag runs full pipeline but suppresses Slack delivery</li>
+</ul>
+</div>
+<div class="card">
+<h3>Cached Replay Testing</h3>
+<ul>
+<li>Analysis results cached in Redis for 48 hours</li>
+<li>Dedicated script replays cached output instantly</li>
+<li>Enables rapid iteration on formatting and UX without re-running expensive AI calls</li>
+</ul>
+</div>
+<div class="card">
+<h3>Preview-Before-Send</h3>
+<ul>
+<li>Dry-run script shows full analysis output before delivery</li>
+<li>Manual confirmation gate prevents accidental sends</li>
+<li>Re-analysis script re-runs with updated logic against same call</li>
+</ul>
+</div>
+<div class="card">
+<h3>Graduated Rollout</h3>
+<ul>
+<li>Phase 1: Internal team validation (3-5 diverse call types)</li>
+<li>Phase 2: Friendly user QA with real calls</li>
+<li>Phase 3: Content iteration based on feedback</li>
+<li>Phase 4: Auto-mode with smart call filtering</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section>
+<h2>Architecture Decisions</h2>
+<div class="highlight"><strong>Multi-model over single-model:</strong> GPT-4o-mini for fast classification (&lt;1s) and GPT-4o for deep analysis — cuts costs while optimizing latency for the most common interaction.</div>
+<div class="highlight"><strong>Progressive disclosure over batch generation:</strong> ~60% of users only read the hero card. On-demand section generation saves API cost and reduces initial latency.</div>
+<div class="highlight"><strong>Structured memory over full re-reads:</strong> A ~300-token JSON summary replaces re-sending the full transcript on follow-up interactions, keeping context windows manageable.</div>
+<div class="highlight"><strong>Redis + in-memory fallback:</strong> Distributed cache enables multi-instance deploys with graceful degradation to in-memory if Redis goes down.</div>
+</section>
+
+<section>
+<h2>Module Inventory (25 modules)</h2>
+<p style="font-size:.9rem;color:#64748b;margin-bottom:12px">Complete library I designed, built, and maintain as sole developer:</p>
+<div style="column-count:2;column-gap:24px;font-size:.88rem">
+<p><strong>AI &amp; Analysis</strong><br>
+transcript-analyzer-v2 · persona-detector · firm-type-detector · mindset-guidance · few-shot-examples</p>
+<p><strong>Data Integration</strong><br>
+snowflake-client · salesforce-client · chorus-client · openai-client · crayon-api</p>
+<p><strong>Marketing &amp; Competitive</strong><br>
+marketing-materials-matcher · case-study-matcher · gdrive-materials-sync · gdrive-sync · battle-card-loader</p>
+<p><strong>Caching &amp; Memory</strong><br>
+redis-cache · deal-memory</p>
+<p><strong>UX &amp; Interaction</strong><br>
+progressive-notifier · button-handlers · slack-notifier · user-onboarding · user-lookup · call-filter</p>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>Built by Ryan Haar &middot; Sole developer, architect, and operator</p>
+</footer>
+</body>
+</html>
